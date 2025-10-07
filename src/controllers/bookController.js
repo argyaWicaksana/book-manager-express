@@ -5,7 +5,7 @@ module.exports = {
     getAllBooks: async (req, res, next) => {
         try {
             const page = parseInt(req.query.page) || 1;
-            const pageSize = parseInt(req.query.page) || 10;
+            const pageSize = parseInt(req.query.page_size) || 10;
             const { title, author, year } = req.query; // filter parameters
 
             const books = await bookService.getAllBooks(page, pageSize, { title, author, year });

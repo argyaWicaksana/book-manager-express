@@ -1,9 +1,7 @@
 const bookRepository = require('../repositories/bookRepository');
 
 module.exports = {
-    getAllBooks: async (page = 0, pageSize = 10, filter = {}) => {
-        // TODO: test filter
-        console.log("filter", filter)
+    getAllBooks: async (page = 1, pageSize = 10, filter = {}) => {
         const { rows: data, count: total } = await bookRepository.findAll(page, pageSize, filter);
         return { data, total };
     },
